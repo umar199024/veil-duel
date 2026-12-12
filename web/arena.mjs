@@ -40,7 +40,9 @@ async function getSDK(){
  if(!sdk){
   const {initSDK,createInstance,SepoliaConfig}=await import('./vendor/relayer-sdk-js.js');
   await initSDK({thread:0});
-  sdk=await createInstance({...SepoliaConfig,network:window.ethereum});
+  // Use an explicit EIP-1193 adapter for injected wallet proxies.
+  const sdkProvider={request:({method,params})=>provider.send(method,params??[])};
+  sdk=await createInstance({...SepoliaConfig,network:sdkProvider});
  }
  return sdk;
 }
