@@ -6,7 +6,8 @@ Veil Duel is a no-stakes strategy game for two players. Each player secretly pla
 ## Play
 - **Local training:** Solo against Echo or hand the same device to a friend. First to three rounds. No wallet. Local hiding is not cryptographic.
 - **Sepolia multiplayer:** Open the arena in a browser with an injected Ethereum wallet on Sepolia. Use dedicated test wallets and test ETH only. No stakes. See [deployment and judge walkthrough](docs/DEMO.md).
-- [Private website preview](https://secret-move-duel-azrarm.violetoasis4096.chatgpt.site). Replace this with a tested judge-accessible URL before submission.
+- [Public demo on GitHub Pages](https://umar199024.github.io/veil-duel/). The home page supports wallet-free training; the arena uses Sepolia test ETH only.
+- [Verified Sepolia result for Duel #1](https://sepolia.etherscan.io/tx/0xe1ca09fd32bc0d56721488f4094671eea45ca16a181d8ced3f2db40eb40a50a1): draw. You can inspect the receipt without connecting a wallet. Do not proceed if your wallet shows a security warning.
 
 ## Why FHE?
 A transparent contract exposes a moving player's lineup before the second player commits. Conventional commit–reveal needs players to come back and disclose their moves; revealing every move also makes strategy public. In Veil Duel, players never reveal their inputs after locking. Zama validates each encrypted input, the contract scores the six encrypted moves, and anyone can submit the decryption proof of the single aggregate result. The proof is verified onchain and bound to that duel's result handle.
